@@ -20,15 +20,16 @@ const route = useRoute(),
         return page
     }, {
         watch: [() => route.path]
-    })
+    }),
+    subtitle = computed(() => page.value?.meta?.subtitle as string | undefined)
 
 // Set page-specific SEO meta tags
 useHead(() => ({
     title: page.value?.title,
     meta: [
-        { name: 'description', content: page.value?.description || 'The New Objective is the personal website of Michael L Haufe.' },
+        { name: 'description', content: page.value?.description || subtitle.value || 'The New Objective is the personal website of Michael L Haufe.' },
         { property: 'og:title', content: page.value?.title || 'The New Objective' },
-        { property: 'og:description', content: page.value?.description || 'The New Objective is the personal website of Michael L Haufe.' },
+        { property: 'og:description', content: page.value?.description || subtitle.value || 'The New Objective is the personal website of Michael L Haufe.' },
         { property: 'og:url', content: `https://thenewobjective.com${route.path}` },
         { property: 'og:image', content: page.value?.meta?.featuredImage ? `https://thenewobjective.com${page.value.meta.featuredImage}` : 'https://thenewobjective.com/images/icons/android-chrome-512x512.png' }
     ],
@@ -43,7 +44,7 @@ watch(tocLinks, links => usePageToc().value = links, { immediate: true })
 </script>
 
 <template>
-    <UPageHeader class="page-header" :title="page?.title" />
+    <UPageHeader class="page-header" :title="page?.title" :description="subtitle" />
 
     <UPageBody class="page-body">
         <ContentRenderer v-if="page" :value="page" />

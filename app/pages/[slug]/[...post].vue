@@ -11,6 +11,7 @@ const route = useRoute(),
         watch: [() => route.path]
     }),
     title = computed(() => page.value?.title as string),
+    subtitle = computed(() => page.value?.meta?.subtitle as string | undefined),
     postDate = computed(() => page.value?.meta.date
         ? new Date(page.value.meta.date as string).toLocaleDateString('en-US', {
             year: 'numeric', month: 'long', day: 'numeric'
@@ -34,9 +35,9 @@ const route = useRoute(),
 useHead(() => ({
     title: page.value?.title,
     meta: [
-        { name: 'description', content: page.value?.description || 'The New Objective is the personal website of Michael L Haufe.' },
+        { name: 'description', content: page.value?.description || subtitle.value || 'The New Objective is the personal website of Michael L Haufe.' },
         { property: 'og:title', content: page.value?.title || 'The New Objective' },
-        { property: 'og:description', content: page.value?.description || 'The New Objective is the personal website of Michael L Haufe.' },
+        { property: 'og:description', content: page.value?.description || subtitle.value || 'The New Objective is the personal website of Michael L Haufe.' },
         { property: 'og:url', content: `https://thenewobjective.com${route.path}` },
         { property: 'og:image', content: featuredImage.value ? `https://thenewobjective.com${featuredImage.value}` : 'https://thenewobjective.com/images/icons/android-chrome-512x512.png' },
         ...(page.value?.meta?.date ? [{ property: 'article:published_time', content: page.value.meta.date as string }] : []),
@@ -54,7 +55,9 @@ watch(tocLinks, links => usePageToc().value = links, { immediate: true })
 </script>
 
 <template>
-    <UPageHeader class="page-header" :title="title" :description="postDate" />
+    <UPageHeader class="page-header" :title="title" :description="subtitle">
+        <template #headline>{{ postDate }}</template>
+    </UPageHeader>
 
     <UPageBody class="page-body">
         <img v-if="featuredImage" :src="featuredImage" :alt="`Featured image for ${title}`"
