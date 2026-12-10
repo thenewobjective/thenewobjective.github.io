@@ -24,13 +24,13 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@nuxt/content": "^3.16.2",
+    "@nuxt/content": "^3.17.0",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/ui": "^4.12.0",
     "@nuxtjs/robots": "^7.0.2",
     "@nuxtjs/sitemap": "^9.1.0",
     "better-sqlite3": "^13.0.3",
-    "eslint": "^10.13.0",
+    "eslint": "^10.16.0",
     "nuxt": "^4.6.2",
     "nuxt-feedme": "^2.1.0",
     "rehype-mathjax": "^7.1.0",
