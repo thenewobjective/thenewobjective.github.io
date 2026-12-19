@@ -47,12 +47,16 @@
   "overrides": {
     "esbuild": "^0.28.2",
     "deepmerge-ts": "^8.0.2",
-    "katex": "^0.18.10"
+    "katex": "^0.18.10",
+    "readdir-glob": "^4.0.0",
+    "minimatch": "^11.0.19",
+    "tar": "^8.1.10",
+    "zod": "^4.6.7"
   },
   "allowScripts": {
     "vue-demi@0.14.10": true,
-    "better-sqlite3@13.0.3": true,
+    "better-sqlite3@13.2.0": true,
     "esbuild@0.28.2": true,
-    "unrs-resolver@1.12.2": true
+    "unrs-resolver@1.13.0": true
   }
 }
